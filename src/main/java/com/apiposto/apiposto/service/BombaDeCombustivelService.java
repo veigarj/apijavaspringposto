@@ -1,7 +1,7 @@
 package com.apiposto.apiposto.service;
 
 import com.apiposto.apiposto.infrastructure.entities.BombasDeCombustivel;
-import com.apiposto.apiposto.infrastructure.repositories.BombaDeCombustivelRepostory;
+import com.apiposto.apiposto.infrastructure.repositories.BombaDeCombustivelRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,30 +12,30 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BombaDeCombustivelService {
 
-    private final BombaDeCombustivelRepostory bombaDeCombustivelRepostory;
+    private final BombaDeCombustivelRepository bombaDeCombustivelRepository;
 
     // CRUD
     public void criar(BombasDeCombustivel bombaDeCombustivel){
-        bombaDeCombustivelRepostory.save(bombaDeCombustivel);
+        bombaDeCombustivelRepository.save(bombaDeCombustivel);
     }
 
     public List<BombasDeCombustivel> buscarBombasDeCombustivel(){
-        return bombaDeCombustivelRepostory.findAll();
+        return bombaDeCombustivelRepository.findAll();
     }
 
     public BombasDeCombustivel buscarBombaDeCombustivelPorId(Integer id){
-        return bombaDeCombustivelRepostory.findById(id).orElseThrow(() -> new NullPointerException("Bomba de combustivel não encontrada pelo id " + id));
+        return bombaDeCombustivelRepository.findById(id).orElseThrow(() -> new NullPointerException("Bomba de combustivel não encontrada pelo id " + id));
     }
 
     @Transactional
     public void deletarBombaDeCombustivel(Integer id){
-        bombaDeCombustivelRepostory.deleteById(id);
+        bombaDeCombustivelRepository.deleteById(id);
     }
 
     public void alterarBombaDeCombustivel(Integer id, BombasDeCombustivel bombasDeCombustivel){
         BombasDeCombustivel bomba = buscarBombaDeCombustivelPorId(id);
         bombasDeCombustivel.setId(bomba.getId());
-        bombaDeCombustivelRepostory.save(bombasDeCombustivel);
+        bombaDeCombustivelRepository.save(bombasDeCombustivel);
     }
 
 

@@ -31,13 +31,13 @@ public class BombasDeCombustivelController {
         return ResponseEntity.ok(bombaDeCombustivelService.buscarBombaDeCombustivelPorId(id));
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarBombasDeCombustivelPorId(@PathVariable(name = "id") Integer id){
         bombaDeCombustivelService.deletarBombaDeCombustivel(id);
         return ResponseEntity.ok().build();
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public ResponseEntity<Void> alterarBombaDeCombustivel(@PathVariable(name = "id") Integer id, @RequestBody BombasDeCombustivel bombasDeCombustivel){
     bombaDeCombustivelService.alterarBombaDeCombustivel(id,bombasDeCombustivel);
     return ResponseEntity.ok().build();

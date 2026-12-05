@@ -2,7 +2,7 @@ package com.apiposto.apiposto.service;
 
 import com.apiposto.apiposto.infrastructure.entities.Abastecimento;
 import com.apiposto.apiposto.infrastructure.entities.BombasDeCombustivel;
-import com.apiposto.apiposto.infrastructure.repositories.AbastecimentoRepostory;
+import com.apiposto.apiposto.infrastructure.repositories.AbastecimentoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AbastecimentoService {
 
-    private final AbastecimentoRepostory abastecimentoRepostory;
+    private final AbastecimentoRepository abastecimentoRepository;
     private final BombaDeCombustivelService bombaDeCombustivelService;
 
     public void abastecer(Integer idBomba, Long litros){
@@ -28,11 +28,11 @@ public class AbastecimentoService {
                 .quantidadeLitros(litros)
                 .build();
 
-        abastecimentoRepostory.save(abastecimento);
+        abastecimentoRepository.save(abastecimento);
 
     }
 
     public List<Abastecimento> buscarAbastecimentos(){
-        return abastecimentoRepostory.findAll();
+        return abastecimentoRepository.findAll();
     }
 }
